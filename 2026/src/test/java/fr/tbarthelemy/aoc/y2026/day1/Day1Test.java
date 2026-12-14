@@ -10,10 +10,6 @@ class Day1Test {
 
     @org.junit.jupiter.api.Test
     void main() {
-
-        String currentDirectory = System.getProperty("user.dir");
-        System.out.println("Current working directory: " + currentDirectory);
-
         //Given
         String[] ids = ReadInput.read(1, true);
 

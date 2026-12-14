@@ -1,6 +1,7 @@
 package fr.tbarthelemy.aoc.y2026.day1;
 
 import fr.tbarthelemy.aoc.common.reading.ReadInput;
+
 import java.util.HashMap;
 import java.util.Map;
 
@@ -17,27 +18,46 @@ public class Day1 {
 
     static int solvePart1(String[] ids) {
         String[] mci = find3MostCommonId(ids);
-        return (int) (Integer.parseInt(mci[0]) * Integer.parseInt(mci[1]) * Integer.parseInt(mci[2]));
-    }
-    static int solvePart2(String[] ids) {
-        String[] mci = find3LeastCommonId(ids);
-        return (int) (Integer.parseInt(mci[0]) * Integer.parseInt(mci[1]) * Integer.parseInt(mci[2]));
+        return Integer.parseInt(mci[0]) * Integer.parseInt(mci[1]) * Integer.parseInt(mci[2]);
     }
 
-    static HashMap<String, Integer> countOccurrences(String[] ids) {
-        HashMap<String, Integer> idsMap = new HashMap<String, Integer>();
-        for (int k = 0; k < ids.length; k++) {
-            if (idsMap.containsKey(ids[k])) {
-                idsMap.put(ids[k], idsMap.get(ids[k]) + 1);
+    static int solvePart2(String[] ids) {
+        String[] mci = find3LeastCommonId(ids);
+        return Integer.parseInt(mci[0]) * Integer.parseInt(mci[1]) * Integer.parseInt(mci[2]);
+    }
+
+    public static Map<Object, Integer> countOccurrences(Object[] ids) {
+        Map<Object, Integer> idsMap = new HashMap<Object, Integer>();
+        for (Object id: ids) {
+            if (idsMap.containsKey(id)) {
+                idsMap.put(id, idsMap.get(id) + 1);
             } else {
-                idsMap.put(ids[k], 1);
+                idsMap.put(id, 1);
             }
         }
         return idsMap;
     }
 
+    public static Map<String, Integer> countOccurrences(String[] ids) {
+        Map<Object, Integer> objectOccurrence = countOccurrences((Object[]) ids);
+        Map<String, Integer> stringOccurrence = new HashMap<String, Integer>();
+        for (Map.Entry<Object, Integer> e : objectOccurrence.entrySet()) {
+            stringOccurrence.put((String) e.getKey(), e.getValue());
+        }
+        return stringOccurrence;
+    }
+
+    public static Map<Character, Integer> countOccurrences(Character[] ids) {
+        Map<Object, Integer> objectOccurrence = countOccurrences((Object[]) ids);
+        Map<Character, Integer> characterOccurrence = new HashMap<Character, Integer>();
+        for (Map.Entry<Object, Integer> e : objectOccurrence.entrySet()) {
+            characterOccurrence.put((Character) e.getKey(), e.getValue());
+        }
+        return characterOccurrence;
+    }
+
     static String[] find3MostCommonId(String[] ids) {
-        HashMap<String, Integer> occurrences = countOccurrences(ids);
+        Map<String, Integer> occurrences = countOccurrences(ids);
         String[] mostCommonIds = new String[3];
         String newId;
         for (int k = 0; k < 3; k++) {
@@ -48,12 +68,7 @@ public class Day1 {
         return mostCommonIds;
     }
 
-    String findMostCommonId(String[] ids) {
-        HashMap<String, Integer> occurrences = countOccurrences(ids);
-        return findMostCommonId(occurrences);
-    }
-
-    static String findMostCommonId(HashMap<String, Integer> occurrences) {
+    static String findMostCommonId(Map<String, Integer> occurrences) {
         int recordValue = 0;
         String recordId = "Hey";
 
@@ -67,7 +82,7 @@ public class Day1 {
     }
 
     static String[] find3LeastCommonId(String[] ids) {
-        HashMap<String, Integer> occurrences = countOccurrences(ids);
+        Map<String, Integer> occurrences = countOccurrences(ids);
         String[] leastCommonIds = new String[3];
         String newId;
         for (int k = 0; k < 3; k++) {
@@ -78,12 +93,7 @@ public class Day1 {
         return leastCommonIds;
     }
 
-    String findLeastCommonId(String[] ids) {
-        HashMap<String, Integer> occurrences = countOccurrences(ids);
-        return findLeastCommonId(occurrences);
-    }
-
-    static String findLeastCommonId(HashMap<String, Integer> occurrences) {
+    static String findLeastCommonId(Map<String, Integer> occurrences) {
         int recordValue = 0;
         String recordId = "Hey";
 

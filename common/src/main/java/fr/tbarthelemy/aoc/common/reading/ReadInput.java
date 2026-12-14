@@ -6,7 +6,7 @@ import java.nio.charset.StandardCharsets;
 
 public class ReadInput {
 
-    private static String[] read(String path) {
+    public static String[] read(String path) {
         try (InputStream input = ReadInput.class
                 .getClassLoader()
                 .getResourceAsStream(path)) {
