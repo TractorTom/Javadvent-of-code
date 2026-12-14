@@ -27,7 +27,7 @@ public class Day1 {
     }
 
     public static Map<Object, Integer> countOccurrences(Object[] ids) {
-        Map<Object, Integer> idsMap = new HashMap<Object, Integer>();
+        Map<Object, Integer> idsMap = new HashMap<>();
         for (Object id: ids) {
             if (idsMap.containsKey(id)) {
                 idsMap.put(id, idsMap.get(id) + 1);
@@ -40,7 +40,7 @@ public class Day1 {
 
     public static Map<String, Integer> countOccurrences(String[] ids) {
         Map<Object, Integer> objectOccurrence = countOccurrences((Object[]) ids);
-        Map<String, Integer> stringOccurrence = new HashMap<String, Integer>();
+        Map<String, Integer> stringOccurrence = new HashMap<>();
         for (Map.Entry<Object, Integer> e : objectOccurrence.entrySet()) {
             stringOccurrence.put((String) e.getKey(), e.getValue());
         }
@@ -49,7 +49,7 @@ public class Day1 {
 
     public static Map<Character, Integer> countOccurrences(Character[] ids) {
         Map<Object, Integer> objectOccurrence = countOccurrences((Object[]) ids);
-        Map<Character, Integer> characterOccurrence = new HashMap<Character, Integer>();
+        Map<Character, Integer> characterOccurrence = new HashMap<>();
         for (Map.Entry<Object, Integer> e : objectOccurrence.entrySet()) {
             characterOccurrence.put((Character) e.getKey(), e.getValue());
         }

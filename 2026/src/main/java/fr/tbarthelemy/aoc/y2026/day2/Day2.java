@@ -38,7 +38,7 @@ public class Day2 {
     }
 
     static int travel(char[] waypoints) {
-        HashMap<Character, Integer> pattern = new HashMap<Character, Integer>();
+        HashMap<Character, Integer> pattern = new HashMap<>();
         pattern.put('r', 0);
         pattern.put('o', 1);
         pattern.put('y', 2);
