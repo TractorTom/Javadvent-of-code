@@ -5,6 +5,7 @@ import fr.tbarthelemy.aoc.common.reading.ReadInput;
 import java.util.HashMap;
 import java.util.Map;
 
+import static fr.tbarthelemy.aoc.common.translating.Translating.fromCharArrayToCharacterArray;
 import static fr.tbarthelemy.aoc.y2026.day1.Day1.countOccurrences;
 
 public class Day2 {
@@ -21,12 +22,12 @@ public class Day2 {
 
     static int solvePart2(String[] waypoints) {
         int distance = 0;
-        Map<String, Integer> occurrences = countOccurrences(waypoints[0].split(""));
-        String[] revPattern = {"v", "b", "g", "y", "o"};
+        Map<Character, Integer> occurrences = countOccurrences(fromCharArrayToCharacterArray(waypoints[0].toCharArray()));
+        char[] revPattern = {'v', 'b', 'g', 'y', 'o'};
 
-        distance = distance + (occurrences.containsKey("r") ? occurrences.get("r") * 6 : 0);
+        distance = distance + (occurrences.containsKey('r') ? occurrences.get('r') * 6 : 0);
         int decalage = 5;
-        for (String waypoint: revPattern) {
+        for (char waypoint: revPattern) {
             if (occurrences.containsKey(waypoint)) {
                 distance = distance + (occurrences.get(waypoint) - 1) * 6 + decalage;
                 decalage = 5;
