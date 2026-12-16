@@ -81,7 +81,7 @@ public class Day3 {
             for (int col = 0; col < ncol - 1; col++) {
                 for (int offset = 1; offset < Math.min(nrow - row, ncol - col); offset++) {
                     contour = createContour(forest, row, col, offset);
-                    nbSquare = nbSquare + countTurnedSquare(contour);
+                    nbSquare += countTurnedSquare(contour);
                 }
             }
         }
@@ -93,7 +93,7 @@ public class Day3 {
         int nbSquare = 0;
         for (int k = 0; k < offset; k++) {
             if (contour[k] == '#' && contour[k + offset] == '#' && contour[k + 2 * offset] == '#' && contour[k + 3 * offset] == '#') {
-                nbSquare = nbSquare + 1;
+                nbSquare ++;
             }
         }
         return nbSquare;

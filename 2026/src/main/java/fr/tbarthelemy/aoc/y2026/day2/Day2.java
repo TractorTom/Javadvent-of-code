@@ -25,14 +25,14 @@ public class Day2 {
         Map<Character, Integer> occurrences = countOccurrences(fromCharArrayToCharacterArray(waypoints[0].toCharArray()));
         char[] revPattern = {'v', 'b', 'g', 'y', 'o'};
 
-        distance = distance + (occurrences.containsKey('r') ? occurrences.get('r') * 6 : 0);
+        distance += (occurrences.containsKey('r') ? occurrences.get('r') * 6 : 0);
         int decalage = 5;
         for (char waypoint: revPattern) {
             if (occurrences.containsKey(waypoint)) {
-                distance = distance + (occurrences.get(waypoint) - 1) * 6 + decalage;
+                distance += (occurrences.get(waypoint) - 1) * 6 + decalage;
                 decalage = 5;
             } else {
-                decalage = decalage - 1;
+                decalage --;
             }
         }
         return distance;
@@ -49,9 +49,9 @@ public class Day2 {
         int distance = 0;
         for (char waypoint: waypoints) {
             if (pattern.get(waypoint) <= distance % 6) {
-                distance = distance + (6 - distance % 6 + pattern.get(waypoint));
+                distance += (6 + pattern.get(waypoint) - distance % 6);
             } else {
-                distance = distance + (pattern.get(waypoint) - distance % 6);
+                distance += (pattern.get(waypoint) - distance % 6);
             }
         }
         return distance;

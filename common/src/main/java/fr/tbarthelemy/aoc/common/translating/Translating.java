@@ -19,4 +19,22 @@ public class Translating {
         }
         return(matrix);
     }
+
+    public static char[] mergeString(String[] tableauString) {
+        int totalLength = 0;
+        for (String oneString: tableauString) {
+            totalLength += oneString.length();
+        }
+        char[] tableauChar = new char[totalLength];
+        char[] tableauOneString;
+        int index = 0;
+        for (String oneString: tableauString) {
+           tableauOneString = oneString.toCharArray();
+            for (int k = 0; k < oneString.length(); k++) {
+                tableauChar[index + k] = tableauOneString[k];
+            }
+            index += oneString.length();
+        }
+        return tableauChar;
+    }
 }
