@@ -47,7 +47,7 @@ public class Day5 {
         } else if (decorticatedButton[2] == '-') {
             button = new Button(decorticatedButton[1] - '0', decorticatedButton[4] - '0',"rep");
         } else {
-            throw new RuntimeException("Erreur");
+            throw new IllegalArgumentException("Unknown type: " + stringButton);
         }
         return button;
     }
@@ -110,22 +110,20 @@ public class Day5 {
         Set<Integer> cookingTimes = new HashSet<>();
         cookingTimes.add(0);
         boolean moreTimes = true;
-        int aScreenValue;
+        int newScreenValue;
         while (moreTimes) {
             moreTimes = false;
             newCookingTimes = new HashSet<>();
             for (Button button: buttons.microwave) {
                 for (int screenValue: cookingTimes) {
-                    aScreenValue = appliesPresses(screenValue, button);
-                    if (!cookingTimes.contains(aScreenValue) && aScreenValue < 10000) {
+                    newScreenValue = appliesPresses(screenValue, button);
+                    if (!cookingTimes.contains(newScreenValue) && newScreenValue < 10000) {
                         moreTimes = true;
-                        newCookingTimes.add(aScreenValue);
+                        newCookingTimes.add(newScreenValue);
                     }
                 }
             }
-            for (int newScreenValue: newCookingTimes) {
-                cookingTimes.add(newScreenValue);
-            }
+            cookingTimes.addAll(newCookingTimes);
         }
         return cookingTimes;
     }
@@ -140,20 +138,20 @@ public class Day5 {
 
     static int appliesPresses(int screenValue, Button button) {
         int newScreenValue;
-        if (button.type == "add") {
+        if (button.type.equals("add")) {
             newScreenValue = appends(screenValue, button.a);
-        } else if (button.type == "mult") {
+        } else if (button.type.equals("mult")) {
             newScreenValue = multiplies(screenValue, button.a);
-        } else if (button.type == "div") {
+        } else if (button.type.equals("div")) {
             newScreenValue = divides(screenValue, button.a);
-        } else if (button.type == "rep") {
+        } else if (button.type.equals("rep")) {
             newScreenValue = replaces(screenValue, button.a, button.b);
-        } else if (button.type == "oct") {
+        } else if (button.type.equals("oct")) {
             newScreenValue = oct(screenValue);
-        } else if (button.type == "rem") {
+        } else if (button.type.equals("rem")) {
             newScreenValue = removes(screenValue);
         } else {
-            throw new RuntimeException("Erreur");
+            throw new IllegalArgumentException("Unknown button type: " + button.type);
         }
         return newScreenValue;
     }
