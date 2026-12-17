@@ -12,7 +12,7 @@ public class Day4 {
         System.out.println(solvePart2(barcodes));
     }
 
-    static int solvePart1(String[] barcodes) {
+    public static int solvePart1(String[] barcodes) {
         return sumInstructions(barcodes);
     }
 
