@@ -8,9 +8,6 @@ import java.util.Map;
 public class LightingSystem {
     Map<String, List<String>> system;
 
-    LightingSystem(Map<String, List<String>> system) {
-        this.system = system;
-    }
     LightingSystem() {
         this.system = new HashMap<>();
     }
@@ -21,14 +18,6 @@ public class LightingSystem {
     void removeLight(String idLight) {
         system.values().forEach(e -> e.remove(idLight));
         system.remove(idLight);
-    }
-    void removeEdge(String idLight1, String idLight2) {
-        List<String> eV1 = system.get(idLight1);
-        List<String> eV2 = system.get(idLight2);
-        if (eV1 != null)
-            eV1.remove(idLight2);
-        if (eV2 != null)
-            eV2.remove(idLight1);
     }
     
     void addEdge(String idLight1, String idLight2) {

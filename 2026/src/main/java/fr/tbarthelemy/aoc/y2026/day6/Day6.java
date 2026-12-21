@@ -85,10 +85,6 @@ public class Day6 {
         return new int[2];
     }
 
-    static int[] oppose(int[] tableau) {
-        return new int[] {-tableau[0], -tableau[1]};
-    }
-
     static int[] oppose(int[] tableau, int position) {
         if (position == 0) {
             return new int[] {-tableau[0], tableau[1]};
@@ -153,8 +149,8 @@ public class Day6 {
                     k++;
                 }
             }
-            for (int j = 0; j < contour.length; j++) {
-                airfield.removeLight(contour[j]);
+            for (String light : contour) {
+                airfield.removeLight(light);
             }
         }
         return airfield.getFirstLight();
