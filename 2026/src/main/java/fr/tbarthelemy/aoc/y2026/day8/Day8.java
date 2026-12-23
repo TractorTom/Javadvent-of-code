@@ -33,7 +33,7 @@ public class Day8 {
     }
 
     static int minimumStep(long position, int longueurInitiale) {
-        return (int) Math.ceil((Math.sqrt(1 + 8 * (position - longueurInitiale)) - 1) / 2);
+        return (int) Math.ceil((Math.sqrt((double) 1 + 8 * (position - longueurInitiale)) - 1) / 2);
     }
 
     static long lengthAfterStepN(int step, int longueurInitiale) {
