@@ -138,18 +138,18 @@ public class Day6 {
     }
 
     static String findMiddle(LightingSystem airfield) {
-        String [] contour;
+        String [] outline;
         int k;
         while (airfield.countLights() > 1) {
-            contour = new String[4 * (airfield.countLights() - 1)];
+            outline = new String[4 * (airfield.countLights() - 1)];
             k = 0;
             for (Map.Entry<String, List<String>> light : airfield.system.entrySet()) {
                 if (airfield.countEdge(light.getKey()) < 4) {
-                    contour[k] = light.getKey();
+                    outline[k] = light.getKey();
                     k++;
                 }
             }
-            for (String light : contour) {
+            for (String light : outline) {
                 airfield.removeLight(light);
             }
         }

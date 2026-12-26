@@ -49,50 +49,50 @@ public class Day3 {
         return nbSquare;
     }
 
-    static char[] createContour(char[][] forest, int row, int col, int offset) {
-        char[] contour = new char[4 * offset];
+    static char[] createOutline(char[][] forest, int row, int col, int offset) {
+        char[] outline = new char[4 * offset];
         int id = 0;
         for (int k = 0;k < offset;k++) {
-            contour[id] = forest[row][col + k];
+            outline[id] = forest[row][col + k];
             id++;
         }
         for (int k = 0;k < offset;k++) {
-            contour[id] = forest[row + k][col + offset];
+            outline[id] = forest[row + k][col + offset];
             id++;
         }
         for (int k = 0;k < offset;k++) {
-            contour[id] = forest[row + offset][col + offset - k];
+            outline[id] = forest[row + offset][col + offset - k];
             id++;
         }
         for (int k = 0;k < offset;k++) {
-            contour[id] = forest[row + offset - k][col];
+            outline[id] = forest[row + offset - k][col];
             id++;
         }
-        return contour;
+        return outline;
     }
 
     static int countTurnedSquare(char[][] forest) {
         int nrow = forest.length;
         int ncol = forest[0].length;
         int nbSquare = 0;
-        char[] contour;
+        char[] outline;
 
         for (int row = 0; row < nrow - 1; row++) {
             for (int col = 0; col < ncol - 1; col++) {
                 for (int offset = 1; offset < Math.min(nrow - row, ncol - col); offset++) {
-                    contour = createContour(forest, row, col, offset);
-                    nbSquare += countTurnedSquare(contour);
+                    outline = createOutline(forest, row, col, offset);
+                    nbSquare += countTurnedSquare(outline);
                 }
             }
         }
         return nbSquare;
     }
 
-    static int countTurnedSquare(char[] contour) {
-        int offset = contour.length / 4;
+    static int countTurnedSquare(char[] outline) {
+        int offset = outline.length / 4;
         int nbSquare = 0;
         for (int k = 0; k < offset; k++) {
-            if (contour[k] == '#' && contour[k + offset] == '#' && contour[k + 2 * offset] == '#' && contour[k + 3 * offset] == '#') {
+            if (outline[k] == '#' && outline[k + offset] == '#' && outline[k + 2 * offset] == '#' && outline[k + 3 * offset] == '#') {
                 nbSquare ++;
             }
         }

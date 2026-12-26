@@ -1,6 +1,7 @@
 package fr.tbarthelemy.aoc.y2026.day1;
 
 import fr.tbarthelemy.aoc.common.reading.ReadInput;
+import org.junit.jupiter.api.Test;
 
 import static fr.tbarthelemy.aoc.y2026.day1.Day1.solvePart1;
 import static fr.tbarthelemy.aoc.y2026.day1.Day1.solvePart2;
@@ -8,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class Day1Test {
 
-    @org.junit.jupiter.api.Test
+    @Test
     void main() {
         //Given
         String[] ids = ReadInput.read(1, true);

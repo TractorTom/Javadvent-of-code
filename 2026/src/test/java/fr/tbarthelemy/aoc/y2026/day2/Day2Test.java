@@ -1,6 +1,7 @@
 package fr.tbarthelemy.aoc.y2026.day2;
 
 import fr.tbarthelemy.aoc.common.reading.ReadInput;
+import org.junit.jupiter.api.Test;
 
 import static fr.tbarthelemy.aoc.y2026.day2.Day2.solvePart1;
 import static fr.tbarthelemy.aoc.y2026.day2.Day2.solvePart2;
@@ -8,7 +9,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class Day2Test {
 
-    @org.junit.jupiter.api.Test
+    @Test
     void main() {
         //Given
         String[] waypoints1 = ReadInput.read("examples/day2-1.txt");
