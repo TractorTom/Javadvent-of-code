@@ -1,6 +1,5 @@
 package fr.tbarthelemy.aoc.y2026.day10;
 
-import java.lang.reflect.Array;
 import java.util.*;
 
 import static fr.tbarthelemy.aoc.common.matrix.Matrix.repeat;
@@ -12,7 +11,7 @@ public class Region {
         this.zones = zones;
     }
 
-    long solve() {
+    long solvePart1() {
         long minInstructionNb = 0;
         int[][] heuristic;
         for (Zone zone : this.zones) {

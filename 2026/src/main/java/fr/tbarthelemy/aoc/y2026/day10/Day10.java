@@ -3,9 +3,6 @@ package fr.tbarthelemy.aoc.y2026.day10;
 import fr.tbarthelemy.aoc.common.matrix.Matrix;
 import fr.tbarthelemy.aoc.common.reading.ReadInput;
 
-import java.util.ArrayList;
-import java.util.List;
-
 import static fr.tbarthelemy.aoc.common.array.Array.*;
 import static fr.tbarthelemy.aoc.common.array.Array.findValue;
 
@@ -17,15 +14,11 @@ public class Day10 {
         System.out.println(solvePart2(map));
     }
 
-    static void f(List<Integer> l) {
-        l.add(45);
-    }
-
     static long solvePart1(String[] map) {
         Region[] regions = formatMap(map);
         long minInstructionNb = 1;
         for (Region region : regions) {
-            minInstructionNb *= region.solve();
+            minInstructionNb *= region.solvePart1();
         }
         return minInstructionNb;
     }
