@@ -1,8 +1,7 @@
 package fr.tbarthelemy.aoc.y2026.day9;
 
+import fr.tbarthelemy.aoc.common.matrix.Matrix;
 import fr.tbarthelemy.aoc.common.reading.ReadInput;
-import static fr.tbarthelemy.aoc.common.matrix.Matrix.addOutline;
-import static fr.tbarthelemy.aoc.common.translating.Translating.fromStringArrayToCharMatrix;
 
 public class Day9 {
 
@@ -13,14 +12,16 @@ public class Day9 {
     }
 
     static long solvePart1(String[] mainboard) {
-        char[][] matrix = addOutline(fromStringArrayToCharMatrix(mainboard), '#');
+        Matrix matrix = new Matrix(mainboard);
+        matrix.addOutline('#');
         IceCreamParlor parlor = new IceCreamParlor(matrix);
         parlor.completeSingleShape(false);
         return parlor.countTime();
     }
 
     static long solvePart2(String[] mainboard) {
-        char[][] matrix = addOutline(fromStringArrayToCharMatrix(mainboard), '#');
+        Matrix matrix = new Matrix(mainboard);
+        matrix.addOutline('#');
         IceCreamParlor parlor = new IceCreamParlor(matrix);
         parlor.completeSingleShape(true);
         return parlor.countTime();

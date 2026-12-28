@@ -1,33 +1,36 @@
 package fr.tbarthelemy.aoc.y2026.day9;
 
+import fr.tbarthelemy.aoc.common.matrix.Matrix;
+import fr.tbarthelemy.aoc.common.matrix.Position;
+
 import java.util.*;
 
 import static fr.tbarthelemy.aoc.common.array.Array.contains;
-import static fr.tbarthelemy.aoc.common.matrix.Matrix.contains;
-import static fr.tbarthelemy.aoc.common.matrix.Matrix.createCopy;
 
 public class IceCreamParlor {
-    char [][] mainboard;
+    Matrix mainboard;
 
     static final char[] availableTiles = {'F', 'L', 'J', '7', '|', '-'};
     static Map<Character, Boolean> candidatesList = new HashMap<>();
 
     IceCreamParlor(char [][] mainboard) {
-        this.mainboard = mainboard;
+        this.mainboard = new Matrix(mainboard);
+    }
+    IceCreamParlor(Matrix mainboard) {
+        this.mainboard = new Matrix(mainboard);
     }
 
     IceCreamParlor(IceCreamParlor parlor) {
-        this.mainboard = createCopy(parlor.mainboard);
+        this.mainboard = new Matrix(parlor.mainboard);
     }
 
     int nrow() {
-        return this.mainboard.length;
+        return this.mainboard.nrow();
     }
 
     int ncol() {
-        return this.mainboard[0].length;
+        return this.mainboard.ncol();
     }
-
     void completeSingleShape(boolean withPath) {
         boolean isModified = this.completeOneRoundSingleShape(withPath);
         while (isModified) {
@@ -40,8 +43,8 @@ public class IceCreamParlor {
 
     boolean completeOneRoundSingleShape(boolean withPath) {
         boolean isModified = false;
-        int nrow = this.mainboard.length;
-        int ncol = this.mainboard[0].length;
+        int nrow = this.nrow();
+        int ncol = this.ncol();
         for (int row = 1;row < nrow - 1;row++) {
             for (int col = 1; col < ncol - 1; col ++) {
                 isModified = isModified || completeOnePositionSingleShape(new int[]{row, col}, withPath);
@@ -85,7 +88,6 @@ public class IceCreamParlor {
     }
 
     static void fillCandidatesList(char up, char down, char left, char right) {
-        initCandidatesList();
         if (contains(new char[]{'L', 'J', '-', '#'}, up)) {
             candidatesList.put('L', false);
             candidatesList.put('|', false);
@@ -206,11 +208,11 @@ public class IceCreamParlor {
 
     long countTime() {
         long printingTime = 0L;
-        int nrow = this.mainboard.length;
-        int ncol = this.mainboard[0].length;
+        int nrow = this.nrow();
+        int ncol = this.ncol();
         for (int row = 1;row < nrow - 1;row++) {
             for (int col = 1; col < ncol - 1; col ++) {
-                printingTime += computeBasePrintingTime(this.mainboard[row][col]) * computeFactor(row, col);
+                printingTime += computeBasePrintingTime(this.getTile(row, col)) * computeFactor(row, col);
             }
         }
         return printingTime;
@@ -237,10 +239,6 @@ public class IceCreamParlor {
             }
         }
         return candidates;
-    }
-
-    char getTile(int[] position) {
-        return this.mainboard[position[0]][position[1]];
     }
 
     int[] getNextPositionAfterJ(int[] fromPosition, int[] currentPosition) {
@@ -310,10 +308,26 @@ public class IceCreamParlor {
     }
 
     boolean isFinished() {
-        return !contains(this.mainboard, '.');
+        return !this.mainboard.contains('.');
+    }
+
+    void putTile(char tile, Position position) {
+        this.mainboard.putValue(tile, position);
     }
 
     void putTile(char tile, int[] position) {
-        this.mainboard[position[0]][position[1]] = tile;
+        this.mainboard.putValue(tile, position[0], position[1]);
+    }
+
+    char getTile(Position position) {
+        return this.mainboard.getValue(position);
+    }
+
+    char getTile(int row, int col) {
+        return this.mainboard.getValue(row, col);
+    }
+
+    char getTile(int[] position) {
+        return this.mainboard.getValue(position[0], position[1]);
     }
 }
