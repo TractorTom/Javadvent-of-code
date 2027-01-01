@@ -172,11 +172,7 @@ public class Workshop {
         boolean nextIsOutside = nextPosition[0] < 0 || nextPosition[0] >= this.size || nextPosition[1] < 0 || nextPosition[1] >= this.size;
         boolean noPath = this.distance[rec - 1].get(room.recursiveMode.getValue(currentPosition)).get(currentDirection).get(nextDirection) == -1L;
 
-        if (!sameDirection) {
-            if (noPath || currentIsVisited) {
-                return false;
-            }
-        } else if (nextIsOutside || nextIsVisited) {
+        if ((!sameDirection && (noPath || currentIsVisited)) || (sameDirection && (nextIsOutside || nextIsVisited))) {
             return false;
         }
         return true;
