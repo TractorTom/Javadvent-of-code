@@ -23,9 +23,9 @@ public class GraphMap extends Matrix<Character> {
     }
 
     Matrix<Integer> fillDistanceMatrix(boolean stopAsPosition, int[] start, int[] stop) {
-        Matrix<Integer> distanceMatrix = new Matrix<Integer>(-1, this.nrow(), this.ncol());
-        Matrix<Boolean> visited = new Matrix<Boolean>(false, this.nrow(), this.ncol());
-        Matrix<Integer> positionToBeVisited = new Matrix<Integer>(-1, this.nrow(), this.ncol());
+        Matrix<Integer> distanceMatrix = new Matrix<>(-1, this.nrow(), this.ncol());
+        Matrix<Boolean> visited = new Matrix<>(false, this.nrow(), this.ncol());
+        Matrix<Integer> positionToBeVisited = new Matrix<>(-1, this.nrow(), this.ncol());
 
         int[] currentPosition = start;
         List<Integer> nbMouvements = new ArrayList<>();
