@@ -92,7 +92,7 @@ public class Workshop {
         return nextDirection;
     }
 
-    boolean isFinished(List<int[]> openPositions, int[] currentPosition, int[] stopPosition, Direction currentDirection, Direction stopDirection) {
+    boolean isNotFinished(List<int[]> openPositions, int[] currentPosition, int[] stopPosition, Direction currentDirection, Direction stopDirection) {
         return !openPositions.isEmpty() && !(Arrays.equals(currentPosition, stopPosition) && currentDirection == stopDirection);
     }
 
@@ -124,7 +124,7 @@ public class Workshop {
         long addedDistance;
         long nextDistance;
 
-        while (!isFinished(openPositions, currentPosition, stopPosition, currentDirection, stopDirection)) {
+        while (isNotFinished(openPositions, currentPosition, stopPosition, currentDirection, stopDirection)) {
             idPosition = getMinIndex(openPositions, openDirections, distanceMatrix);
 
             currentPosition = openPositions.get(idPosition);
@@ -167,17 +167,24 @@ public class Workshop {
         int[] nextPosition = nextDirection.move(currentPosition);
 
         boolean sameDirection = currentDirection == nextDirection;
-        boolean currentIsVisited = hasBeenVisited[currentPosition[0]][currentPosition[1]].get(nextDirection);
-        boolean nextIsVisited = hasBeenVisited[nextPosition[0]][nextPosition[1]].get(nextDirection);
-        boolean nextIsOutside = nextPosition[0] < 0 || nextPosition[0] >= this.size || nextPosition[1] < 0 || nextPosition[1] >= this.size;
-        boolean noPath = this.distance[rec - 1].get(room.recursiveMode.getValue(currentPosition)).get(currentDirection).get(nextDirection) == -1L;
+        boolean currentIsVisited;
+        boolean noPath;
+        boolean nextIsVisited;
+        boolean nextIsOutside;
 
-        if ((!sameDirection && (noPath || currentIsVisited)) || (sameDirection && (nextIsOutside || nextIsVisited))) {
-            return false;
+        if (sameDirection) {
+            nextIsOutside = nextPosition[0] < 0 || nextPosition[0] >= this.size || nextPosition[1] < 0 || nextPosition[1] >= this.size;
+            if (nextIsOutside) {
+                return false;
+            }
+            nextIsVisited = hasBeenVisited[nextPosition[0]][nextPosition[1]].get(nextDirection);
+            return !nextIsVisited;
+        } else {
+            currentIsVisited = hasBeenVisited[currentPosition[0]][currentPosition[1]].get(nextDirection);
+            noPath = this.distance[rec - 1].get(room.recursiveMode.getValue(currentPosition)).get(currentDirection).get(nextDirection) == -1L;
+            return !noPath && !currentIsVisited;
         }
-        return true;
     }
-
 
     int getMinIndex(List<int[]> openPositions, List<Direction> openDirections, EnumMap<Direction, Long>[][] distanceMatrix) {
         int index = 0;
