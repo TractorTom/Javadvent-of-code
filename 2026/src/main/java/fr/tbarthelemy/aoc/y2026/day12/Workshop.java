@@ -15,16 +15,6 @@ public class Workshop {
     final int[] left;
     final int[] right;
 
-    public Workshop(Room[] rooms) {
-        this.rooms = rooms;
-        this.distance = new HashMap[10];
-        this.size = rooms[0].size;
-        this.up = rooms[0].up;
-        this.down = rooms[0].down;
-        this.right = rooms[0].right;
-        this.left = rooms[0].left;
-    }
-
     public Workshop(String[] schematic) {
         this.size = schematic[2].length();
         int pas = 2 * this.size + 5;
@@ -59,7 +49,7 @@ public class Workshop {
 
         for (int k = 0; k < this.size; k++) {
             for (int j = 0; j < this.size; j++) {
-                oneEnumMap = new EnumMap<Direction, Boolean>(Direction.class);
+                oneEnumMap = new EnumMap<>(Direction.class);
                 oneEnumMap.put(UP, false);
                 oneEnumMap.put(LEFT, false);
                 oneEnumMap.put(RIGHT, false);
@@ -76,7 +66,7 @@ public class Workshop {
 
         for (int k = 0; k < this.size; k++) {
             for (int j = 0; j < this.size; j++) {
-                oneEnumMap = new EnumMap<Direction, Long>(Direction.class);
+                oneEnumMap = new EnumMap<>(Direction.class);
                 oneEnumMap.put(UP, -1L);
                 oneEnumMap.put(LEFT, -1L);
                 oneEnumMap.put(RIGHT, -1L);
@@ -176,14 +166,17 @@ public class Workshop {
     boolean canGoThere(int rec, Room room, int[] currentPosition, Direction currentDirection, Direction nextDirection, EnumMap<Direction, Boolean>[][] hasBeenVisited) {
         int[] nextPosition = nextDirection.move(currentPosition);
 
+        boolean sameDirection = currentDirection == nextDirection;
+        boolean currentIsVisited = hasBeenVisited[currentPosition[0]][currentPosition[1]].get(nextDirection);
+        boolean nextIsVisited = hasBeenVisited[nextPosition[0]][nextPosition[1]].get(nextDirection);
+        boolean nextIsOutside = nextPosition[0] < 0 || nextPosition[0] >= this.size || nextPosition[1] < 0 || nextPosition[1] >= this.size;
+        boolean noPath = this.distance[rec - 1].get(room.recursiveMode.getValue(currentPosition)).get(currentDirection).get(nextDirection) == -1L;
 
-        if (currentDirection != nextDirection) {
-            if (this.distance[rec - 1].get(room.recursiveMode.getValue(currentPosition)).get(currentDirection).get(nextDirection) == -1L
-                    || Boolean.TRUE.equals(hasBeenVisited[currentPosition[0]][currentPosition[1]].get(nextDirection))) {
+        if (!sameDirection) {
+            if (noPath || currentIsVisited) {
                 return false;
             }
-        } else if (nextPosition[0] < 0 || nextPosition[0] >= this.size || nextPosition[1] < 0 || nextPosition[1] >= this.size
-                || Boolean.TRUE.equals(hasBeenVisited[nextPosition[0]][nextPosition[1]].get(nextDirection))) {
+        } else if (nextIsOutside || nextIsVisited) {
             return false;
         }
         return true;
