@@ -1,15 +1,13 @@
 package fr.tbarthelemy.aoc.common.map;
 
-import fr.tbarthelemy.aoc.common.array.Array;
 import fr.tbarthelemy.aoc.common.direction.Direction;
 import fr.tbarthelemy.aoc.common.matrix.Matrix;
-import fr.tbarthelemy.aoc.common.translating.Translating;
 
 import java.util.*;
 
 public class GraphMap extends Matrix<Character> {
 
-    static final char obstacle = '#';
+    static final char OBSTACLE = '#';
     public static final Map<Direction, Boolean> candidatesDirectionList = new EnumMap<>(Direction.class);
 
     public GraphMap(Matrix<Character> grid) {
@@ -17,17 +15,17 @@ public class GraphMap extends Matrix<Character> {
     }
 
     public GraphMap(String[] grid) {
-        super(Translating.fromStringArrayToCharacterMatrix(grid));
+        super(Matrix.fromStrings(grid));
     }
 
-    public int[][] fillDistanceMatrix(int[] start) {
+    public Matrix<Integer> fillDistanceMatrix(int[] start) {
         return this.fillDistanceMatrix(false, start, new int[2]);
     }
 
-    int[][] fillDistanceMatrix(boolean stopAsPosition, int[] start, int[] stop) {
-        int[][] distanceMatrix = Array.repeat(-1, this.nrow(), this.ncol());
-        boolean[][] visited = Array.repeat(false, this.nrow(), this.ncol());
-        int[][] positionToBeVisited = Array.repeat(-1, this.nrow(), this.ncol());
+    Matrix<Integer> fillDistanceMatrix(boolean stopAsPosition, int[] start, int[] stop) {
+        Matrix<Integer> distanceMatrix = new Matrix<Integer>(-1, this.nrow(), this.ncol());
+        Matrix<Boolean> visited = new Matrix<Boolean>(false, this.nrow(), this.ncol());
+        Matrix<Integer> positionToBeVisited = new Matrix<Integer>(-1, this.nrow(), this.ncol());
 
         int[] currentPosition = start;
         List<Integer> nbMouvements = new ArrayList<>();
@@ -41,18 +39,18 @@ public class GraphMap extends Matrix<Character> {
         while (!openPositions.isEmpty() && !(stopAsPosition && Arrays.equals(currentPosition, stop))) {
             idPosition = getMinIndex(nbMouvements);
             currentPosition = openPositions.get(idPosition);
-            distanceMatrix[currentPosition[0]][currentPosition[1]] = nbMouvements.get(idPosition);
-            visited[currentPosition[0]][currentPosition[1]] = true;
+            distanceMatrix.setValue(currentPosition, nbMouvements.get(idPosition));
+            visited.setValue(currentPosition, true);
 
             initCandidatesList();
             fillCandidatesList(currentPosition);
             for (Direction direction : Direction.values()) {
                 if (Boolean.TRUE.equals(candidatesDirectionList.get(direction))) {
                     position = direction.move(currentPosition);
-                    if (!visited[position[0]][position[1]] && positionToBeVisited[position[0]][position[1]] == -1) {
+                    if (Boolean.FALSE.equals(visited.getValue(position)) && positionToBeVisited.getValue(position) == -1) {
                         openPositions.add(position);
                         nbMouvements.add(nbMouvements.get(idPosition) + 1);
-                        positionToBeVisited[position[0]][position[1]] = nbMouvements.size() - 1;
+                        positionToBeVisited.setValue(position, nbMouvements.size() - 1);
                     }
                 }
             }
@@ -65,7 +63,7 @@ public class GraphMap extends Matrix<Character> {
     }
 
     public int computeDistance(int[] start, int[] stop){
-        return fillDistanceMatrix(true, start, stop)[stop[0]][stop[1]];
+        return fillDistanceMatrix(true, start, stop).getValue(stop);
     }
 
     int getMinIndex(List<Integer> nbMouvements) {
@@ -87,16 +85,16 @@ public class GraphMap extends Matrix<Character> {
     }
 
     public void fillCandidatesList(int[] position) {
-        if (position[0] - 1 >= 0 && this.getValue(position[0] - 1, position[1]) != this.obstacle) {
+        if (position[0] - 1 >= 0 && this.getValue(position[0] - 1, position[1]) != this.OBSTACLE) {
             candidatesDirectionList.put(Direction.UP, true);
         }
-        if (position[0] + 1 < this.nrow() && this.getValue(position[0] + 1, position[1]) != this.obstacle) {
+        if (position[0] + 1 < this.nrow() && this.getValue(position[0] + 1, position[1]) != this.OBSTACLE) {
             candidatesDirectionList.put(Direction.DOWN, true);
         }
-        if (position[1] - 1 >= 0 && this.getValue(position[0], position[1] - 1) != this.obstacle) {
+        if (position[1] - 1 >= 0 && this.getValue(position[0], position[1] - 1) != this.OBSTACLE) {
             candidatesDirectionList.put(Direction.LEFT, true);
         }
-        if (position[1] + 1 < this.ncol() && this.getValue(position[0], position[1] + 1) != this.obstacle) {
+        if (position[1] + 1 < this.ncol() && this.getValue(position[0], position[1] + 1) != this.OBSTACLE) {
             candidatesDirectionList.put(Direction.RIGHT, true);
         }
     }

@@ -2,10 +2,9 @@ package fr.tbarthelemy.aoc.y2026.day10;
 
 import fr.tbarthelemy.aoc.common.direction.Direction;
 import fr.tbarthelemy.aoc.common.map.GraphMap;
+import fr.tbarthelemy.aoc.common.matrix.Matrix;
 
 import java.util.*;
-
-import static fr.tbarthelemy.aoc.common.array.Array.repeat;
 
 public class Region {
     Zone[] zones;
@@ -28,9 +27,9 @@ public class Region {
         List<Integer> nbMouvements = new ArrayList<>();
         nbMouvements.add(0);
 
-        int[][] robotPosition = repeat(1, nbZones, 2);
+        int[][] robotPosition = Matrix.repeat(1, nbZones, 2);
         int idRobotPosition = 0;
-        int[][][] heuristic = this.fillDistanceMatrix();
+        Matrix<Integer>[] heuristic = this.fillDistanceMatrix();
 
         List<int[][]> toVisitPositions = new ArrayList<>();
         List<int[][]> visitedPositions = new ArrayList<>();
@@ -69,8 +68,8 @@ public class Region {
         }
     }
 
-    int[][][] fillDistanceMatrix() {
-        int[][][] heuristic = new int[this.zones.length][this.nrow()][this.ncol()];
+    Matrix<Integer>[] fillDistanceMatrix() {
+        Matrix[] heuristic = new Matrix[this.zones.length];
         for (int k = 0; k < this.zones.length; k++) {
             heuristic[k] = this.zones[k].map.fillDistanceMatrix(this.zones[k].shelter);
         }
@@ -130,17 +129,17 @@ public class Region {
         return true;
     }
 
-    int getMaxHeuristic(int[][] position, int[][][] heuristic) {
+    int getMaxHeuristic(int[][] position, Matrix<Integer>[] heuristic) {
         int maxHeuristic = 0;
         int heuristicZone;
         for (int j = 0; j < this.zones.length; j++) {
-            heuristicZone = heuristic[j][position[j][0]][position[j][1]];
+            heuristicZone = heuristic[j].getValue(position[j]);
             maxHeuristic = Math.max(maxHeuristic, heuristicZone);
         }
         return maxHeuristic;
     }
 
-    int getMinIndex(List<Integer> nbMouvements, List<int[][]> robotsPosition, int[][][] heuristic) {
+    int getMinIndex(List<Integer> nbMouvements, List<int[][]> robotsPosition, Matrix<Integer>[] heuristic) {
         int index = 0;
         int lowestScore = Integer.MAX_VALUE;
         int maxHeuristic;
@@ -152,13 +151,6 @@ public class Region {
             }
         }
         return index;
-    }
-
-    private int nrow() {
-        return this.zones[0].map.nrow();
-    }
-    private int ncol() {
-        return this.zones[0].map.ncol();
     }
 
     void display() {

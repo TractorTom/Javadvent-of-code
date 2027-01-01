@@ -1,12 +1,13 @@
 package fr.tbarthelemy.aoc.common.matrix;
 
+import fr.tbarthelemy.aoc.common.array.Array;
 import fr.tbarthelemy.aoc.common.translating.Translating;
 
 import java.util.Arrays;
 import java.util.Objects;
 
 public class Matrix<T> {
-    T[][] grid;
+    public T[][] grid;
 
     public Matrix(T value, int nrow, int ncol) {
         this.grid = createEmpty(nrow, ncol);
@@ -92,6 +93,18 @@ public class Matrix<T> {
         return this.grid[position[0]][position[1]];
     }
 
+    public void setValue(Position position, T value) {
+        this.grid[position.row()][position.col()] = value;
+    }
+
+    public void setValue(int row, int col, T value) {
+        this.grid[row][col] = value;
+    }
+
+    public void setValue(int[] position, T value) {
+        this.grid[position[0]][position[1]] = value;
+    }
+
     public int nrow() {
         return this.grid.length;
     }
@@ -111,6 +124,31 @@ public class Matrix<T> {
     private static <E> E[][] createEmpty(int nrow, int ncol) {
         @SuppressWarnings("unchecked")
         E[][] grid = (E[][]) new Object[nrow][ncol];
+        return grid;
+    }
+
+
+    public static int[][] repeat(int value, int nrow, int ncol) {
+        int[][] grid = new int[nrow][ncol];
+        for (int k = 0; k < nrow; k++) {
+            grid[k] = Array.repeat(value, ncol);
+        }
+        return grid;
+    }
+
+    public static long[][] repeat(long value, int nrow, int ncol) {
+        long[][] grid = new long[nrow][ncol];
+        for (int k = 0; k < nrow; k++) {
+            grid[k] = Array.repeat(value, ncol);
+        }
+        return grid;
+    }
+
+    public static boolean[][] repeat(boolean value, int nrow, int ncol) {
+        boolean[][] grid = new boolean[nrow][ncol];
+        for (int k = 0; k < nrow; k++) {
+            grid[k] = Array.repeat(value, ncol);
+        }
         return grid;
     }
 }

@@ -62,7 +62,7 @@ public class Room {
         Map<Direction, Map<Direction, Long>> distance = new EnumMap<>(Direction.class);
         Map<Direction, Long> distanceOneDir;
 
-        int[][] distanceMap;
+        Matrix<Integer> distanceMap;
         int[] position;
 
         for (Direction dir1 : Direction.values()) {
@@ -73,7 +73,7 @@ public class Room {
                 } else {
                     distanceMap = this.mundaneMode.fillDistanceMatrix(this.getPosition(dir1));
                     position = this.getPosition(dir2);
-                    distanceOneDir.put(dir2, (long) distanceMap[position[0]][position[1]]);
+                    distanceOneDir.put(dir2, (long) distanceMap.getValue(position));
                 }
             }
             distance.put(dir1, distanceOneDir);
