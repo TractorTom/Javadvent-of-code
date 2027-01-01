@@ -33,16 +33,7 @@ public class Room {
     }
 
     public Room(char type, String[] recursiveMode, String[] mundaneMode) {
-        this.recursiveMode = new Matrix(recursiveMode);
-        this.mundaneMode = new GraphMap(mundaneMode);
-        this.size = this.recursiveMode.ncol();
-        this.type = type;
-
-        int middle = (size - 1) / 2;
-        this.up = new int[] {0, middle};
-        this.down = new int[] {size - 1, middle};
-        this.left = new int[] {middle, 0};
-        this.right = new int[] {middle, size - 1};
+        this(type, new Matrix(recursiveMode), new Matrix(mundaneMode));
     }
 
     void display() {

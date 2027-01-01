@@ -3,6 +3,7 @@ package fr.tbarthelemy.aoc.y2026.day11;
 import fr.tbarthelemy.aoc.common.reading.ReadInput;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class Day11 {
@@ -76,16 +77,7 @@ public class Day11 {
     }
 
     static void sortRanges(List<long[]> ranges) {
-        long[] range;
-        for (int k = 0; k < ranges.size();k++) {
-            for (int j = 0; j < ranges.size() - 1;j++) {
-                if (ranges.get(j)[0] > ranges.get(j + 1)[0]) {
-                    range = ranges.get(j);
-                    ranges.set(j, ranges.get(j + 1));
-                    ranges.set(j + 1, range);
-                }
-            }
-        }
+        ranges.sort(Comparator.comparingLong(r -> r[0]));
     }
 
     static void mergeRanges(List<long[]> ranges) {

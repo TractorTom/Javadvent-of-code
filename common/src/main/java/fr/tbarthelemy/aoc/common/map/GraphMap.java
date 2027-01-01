@@ -7,37 +7,15 @@ import java.util.*;
 
 public class GraphMap extends Matrix {
 
-    final char obstacle;
+    final char obstacle = '#';
     public static Map<Direction, Boolean> candidatesDirectionList = new EnumMap<>(Direction.class);
-
-    public GraphMap(Matrix grid, char obstacle) {
-        super(grid);
-        this.obstacle = obstacle;
-    }
-
-    public GraphMap(char[][] grid, char obstacle) {
-        super(grid);
-        this.obstacle = obstacle;
-    }
-
-    public GraphMap(String[] grid, char obstacle) {
-        super(grid);
-        this.obstacle = obstacle;
-    }
 
     public GraphMap(Matrix grid) {
         super(grid);
-        this.obstacle = '#';
-    }
-
-    public GraphMap(char[][] grid) {
-        super(grid);
-        this.obstacle = '#';
     }
 
     public GraphMap(String[] grid) {
         super(grid);
-        this.obstacle = '#';
     }
 
     public int[][] fillDistanceMatrix(int[] start) {
