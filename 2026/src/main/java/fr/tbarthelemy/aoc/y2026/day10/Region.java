@@ -1,5 +1,8 @@
 package fr.tbarthelemy.aoc.y2026.day10;
 
+import fr.tbarthelemy.aoc.common.direction.Direction;
+import fr.tbarthelemy.aoc.common.map.GraphMap;
+
 import java.util.*;
 
 import static fr.tbarthelemy.aoc.common.matrix.Matrix.repeat;
@@ -13,10 +16,8 @@ public class Region {
 
     long solvePart1() {
         long minInstructionNb = 0;
-        int[][] heuristic;
         for (Zone zone : this.zones) {
-            heuristic = zone.fillHeuristic(true);
-            minInstructionNb += heuristic[1][1];
+            minInstructionNb += zone.map.computeDistance(zone.shelter, new int[] {1, 1});
         }
         return minInstructionNb;
     }
@@ -29,7 +30,7 @@ public class Region {
 
         int[][] robotPosition = repeat(1, nbZones, 2);
         int idRobotPosition = 0;
-        int[][][] heuristic = this.fillHeuristic();
+        int[][][] heuristic = this.fillDistanceMatrix();
 
         List<int[][]> toVisitPositions = new ArrayList<>();
         List<int[][]> visitedPositions = new ArrayList<>();
@@ -42,7 +43,7 @@ public class Region {
             initCandidatesList();
             this.fillCandidatesList(robotPosition);
             for (Direction direction : Direction.values()) {
-                if (Boolean.TRUE.equals(Zone.candidatesDirectionList.get(direction))) {
+                if (Boolean.TRUE.equals(GraphMap.candidatesDirectionList.get(direction))) {
                     robotsPosition = updateRobotPosition(robotPosition, direction);
                     updateState(robotsPosition, toVisitPositions, visitedPositions, nbMouvements, idRobotPosition);
                 }
@@ -68,21 +69,21 @@ public class Region {
         }
     }
 
-    int[][][] fillHeuristic() {
+    int[][][] fillDistanceMatrix() {
         int[][][] heuristic = new int[this.zones.length][this.nrow()][this.ncol()];
         for (int k = 0; k < this.zones.length; k++) {
-            heuristic[k] = this.zones[k].fillHeuristic(false);
+            heuristic[k] = this.zones[k].map.fillDistanceMatrix(this.zones[k].shelter);
         }
         return heuristic;
     }
 
     static void initCandidatesList() {
-        Zone.initCandidatesList();
+        GraphMap.initCandidatesList();
     }
 
     void fillCandidatesList(int[][] robotPosition) {
         for (int k = 0; k < robotPosition.length; k++) {
-            this.zones[k].fillCandidatesList(robotPosition[k]);
+            this.zones[k].map.fillCandidatesList(robotPosition[k]);
         }
     }
 
@@ -91,7 +92,7 @@ public class Region {
         int[] oneRobotPosition;
         for (int k = 0; k < robotPosition.length; k++) {
             oneRobotPosition = direction.move(robotPosition[k]);
-            if (this.zones[k].matrix.getValue(oneRobotPosition) != '#') {
+            if (this.zones[k].map.getValue(oneRobotPosition) != '#') {
                 newRobotsPosition[k][0] = oneRobotPosition[0];
                 newRobotsPosition[k][1] = oneRobotPosition[1];
             } else {
@@ -154,10 +155,10 @@ public class Region {
     }
 
     private int nrow() {
-        return this.zones[0].matrix.nrow();
+        return this.zones[0].map.nrow();
     }
     private int ncol() {
-        return this.zones[0].matrix.ncol();
+        return this.zones[0].map.ncol();
     }
 
     void display() {

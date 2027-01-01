@@ -83,6 +83,12 @@ public class Matrix {
         }
     }
 
+    public static void display(long[][] grid) {
+        for (long[] line: grid) {
+            System.out.println(Arrays.toString(line));
+        }
+    }
+
     public char getValue(Position position) {
         return this.grid[position.row][position.col];
     }
@@ -121,6 +127,14 @@ public class Matrix {
 
     public static int[][] repeat(int value, int nrow, int ncol) {
         int[][] grid = new int[nrow][ncol];
+        for (int k = 0; k < nrow; k++) {
+            grid[k] = Array.repeat(value, ncol);
+        }
+        return grid;
+    }
+
+    public static long[][] repeat(long value, int nrow, int ncol) {
+        long[][] grid = new long[nrow][ncol];
         for (int k = 0; k < nrow; k++) {
             grid[k] = Array.repeat(value, ncol);
         }

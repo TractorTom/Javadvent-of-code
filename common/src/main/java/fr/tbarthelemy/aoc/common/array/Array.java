@@ -9,6 +9,11 @@ public class Array {
         Arrays.fill(intArray, value);
         return intArray;
     }
+    public static long[] repeat(long value, int nbRepetitions) {
+        long[] longArray  = new long[nbRepetitions];
+        Arrays.fill(longArray, value);
+        return longArray;
+    }
     public static char[] repeat(char value, int nbRepetitions) {
         char[] charArray  = new char[nbRepetitions];
         Arrays.fill(charArray, value);

@@ -1,4 +1,4 @@
-package fr.tbarthelemy.aoc.y2026.day10;
+package fr.tbarthelemy.aoc.common.direction;
 
 public enum Direction {
     UP,
@@ -6,7 +6,7 @@ public enum Direction {
     LEFT,
     RIGHT;
 
-    int[] move(int[] position) {
+    public int[] move(int[] position) {
         if (this.equals(Direction.UP)) {
             return new int[] {position[0] - 1, position[1]};
         } else if (this.equals(Direction.DOWN)) {

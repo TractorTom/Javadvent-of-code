@@ -3,7 +3,6 @@ package fr.tbarthelemy.aoc.y2026.day11;
 import fr.tbarthelemy.aoc.common.reading.ReadInput;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 
 public class Day11 {
