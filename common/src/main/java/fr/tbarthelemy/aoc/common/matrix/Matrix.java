@@ -70,7 +70,7 @@ public class Matrix<T> {
     }
 
     public T getValue(Position position) {
-        return this.grid[position.row][position.col];
+        return this.grid[position.row()][position.col()];
     }
 
     public T getValue(int row, int col) {
@@ -90,7 +90,7 @@ public class Matrix<T> {
     }
 
     public void putValue(T value, Position position) {
-        this.putValue(value, position.row, position.col);
+        this.putValue(value, position.row(), position.col());
     }
 
     public void putValue(T value, int row, int col) {

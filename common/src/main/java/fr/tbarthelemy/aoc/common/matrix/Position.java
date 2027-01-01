@@ -1,8 +1,8 @@
 package fr.tbarthelemy.aoc.common.matrix;
 
 public class Position {
-    public int row;
-    public int col;
+    private int row;
+    private int col;
 
     public Position(Position position) {
         this.row = position.row;
@@ -17,6 +17,14 @@ public class Position {
     public Position(int[] position) {
         this.row = position[0];
         this.col = position[1];
+    }
+
+    public int row() {
+        return this.row;
+    }
+
+    public int col() {
+        return this.col;
     }
 
     public void goUp() {
