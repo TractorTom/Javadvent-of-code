@@ -7,8 +7,8 @@ import java.util.*;
 
 public class GraphMap extends Matrix {
 
-    final char obstacle = '#';
-    public static Map<Direction, Boolean> candidatesDirectionList = new EnumMap<>(Direction.class);
+    static final char obstacle = '#';
+    public static final Map<Direction, Boolean> candidatesDirectionList = new EnumMap<>(Direction.class);
 
     public GraphMap(Matrix grid) {
         super(grid);
