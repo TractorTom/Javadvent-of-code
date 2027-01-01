@@ -1,63 +1,53 @@
 package fr.tbarthelemy.aoc.common.matrix;
 
-import fr.tbarthelemy.aoc.common.array.Array;
+import fr.tbarthelemy.aoc.common.translating.Translating;
 
 import java.util.Arrays;
+import java.util.Objects;
 
-import static fr.tbarthelemy.aoc.common.translating.Translating.fromStringArrayToCharMatrix;
+public class Matrix<T> {
+    T[][] grid;
 
-public class Matrix {
-    char[][] grid;
+    public Matrix(T[][] grid) {
+        this.grid = createEmpty(grid.length, grid[0].length);
+        for (int row = 0; row < grid.length; row++) {
+            System.arraycopy(grid[row], 0, this.grid[row], 0, grid[row].length);
+        }
+    }
 
-    public Matrix(Matrix grid) {
+    public Matrix(Matrix<T> grid) {
         this.grid = grid.createCopy();
     }
 
-    public Matrix(char[][] grid) {
-        this.grid = grid;
+    public static Matrix<Character> fromStrings(String[] grid) {
+        return new Matrix<>(Translating.fromStringArrayToCharacterMatrix(grid));
     }
 
-    public Matrix(String[] grid) {
-        this.grid = fromStringArrayToCharMatrix(grid);
-    }
-
-    public void addOutline(char value) {
+    public void addOutline(T value) {
         int nrow = this.nrow();
         int ncol = this.ncol();
-        char[][] matrixExpanded  = new char[nrow + 2][ncol + 2];
-        matrixExpanded[0] = Array.repeat(value, ncol + 2);
-        matrixExpanded[nrow + 1] = Array.repeat(value, ncol + 2);
-        for (int row = 1;row < nrow + 1;row++) {
-            matrixExpanded[row][0] = value;
-            matrixExpanded[row][ncol + 1] = value;
-            for (int col = 1; col < ncol + 1; col ++) {
-                matrixExpanded[row][col] = this.getValue(row - 1, col - 1);
-            }
+        T[][] matrixExpanded = createEmpty(nrow + 2, ncol + 2);
+        for (int row = 0; row < nrow + 2; row++) {
+            Arrays.fill(matrixExpanded[row], value);
+        }
+        for (int row = 0; row < nrow; row++) {
+            System.arraycopy(this.grid[row], 0, matrixExpanded[row + 1], 1, ncol);
         }
         this.grid = matrixExpanded;
     }
 
-    public char[][] createCopy() {
-        int nrow = this.nrow();
-        int ncol = this.ncol();
-        char[][] copyMatrix = new char[nrow][ncol];
-        for (int row = 0;row < nrow; row++) {
-            copyMatrix[row] = Array.createCopy(grid[row]);
+    public T[][] createCopy() {
+        T[][] copyMatrix = createEmpty(this.nrow(), this.ncol());
+        for (int row = 0; row < this.nrow(); row++) {
+            System.arraycopy(this.grid[row], 0, copyMatrix[row], 0, this.grid[row].length);
         }
         return copyMatrix;
     }
 
-    public static char[][] createCopy(char[][] matrix) {
-        Matrix matrixObject = new Matrix(matrix);
-        return matrixObject.createCopy();
-    }
-
-    public boolean contains(char value) {
-        int nrow = this.nrow();
-        int ncol = this.ncol();
-        for (int row = 0;row < nrow; row++) {
-            for (int col = 0; col < ncol; col ++) {
-                if (this.getValue(row, col) == value) {
+    public boolean contains(T value) {
+        for (T[] row : this.grid) {
+            for (T cell : row) {
+                if (Objects.equals(cell, value)) {
                     return true;
                 }
             }
@@ -66,38 +56,28 @@ public class Matrix {
     }
 
     public void display() {
-        for (char[] line: this.grid) {
-            System.out.println(new String(line));
+        for (T[] line : this.grid) {
+            if (line.length > 0 && line[0] instanceof Character) {
+                StringBuilder compact = new StringBuilder();
+                for (T cell : line) {
+                    compact.append(cell);
+                }
+                System.out.println(compact);
+            } else {
+                System.out.println(Arrays.toString(line));
+            }
         }
     }
 
-    public static void display(boolean[][] grid) {
-        for (boolean[] line: grid) {
-            System.out.println(Arrays.toString(line));
-        }
-    }
-
-    public static void display(int[][] grid) {
-        for (int[] line: grid) {
-            System.out.println(Arrays.toString(line));
-        }
-    }
-
-    public static void display(long[][] grid) {
-        for (long[] line: grid) {
-            System.out.println(Arrays.toString(line));
-        }
-    }
-
-    public char getValue(Position position) {
+    public T getValue(Position position) {
         return this.grid[position.row][position.col];
     }
 
-    public char getValue(int row, int col) {
+    public T getValue(int row, int col) {
         return this.grid[row][col];
     }
 
-    public char getValue(int[] position) {
+    public T getValue(int[] position) {
         return this.grid[position[0]][position[1]];
     }
 
@@ -109,35 +89,17 @@ public class Matrix {
         return this.grid[0].length;
     }
 
-    public void putValue(char value, Position position) {
+    public void putValue(T value, Position position) {
         this.putValue(value, position.row, position.col);
     }
 
-    public void putValue(char value, int row, int col) {
+    public void putValue(T value, int row, int col) {
         this.grid[row][col] = value;
     }
 
-    public static boolean[][] repeat(boolean value, int nrow, int ncol) {
-        boolean[][] grid = new boolean[nrow][ncol];
-        for (int k = 0; k < nrow; k++) {
-            grid[k] = Array.repeat(value, ncol);
-        }
-        return grid;
-    }
-
-    public static int[][] repeat(int value, int nrow, int ncol) {
-        int[][] grid = new int[nrow][ncol];
-        for (int k = 0; k < nrow; k++) {
-            grid[k] = Array.repeat(value, ncol);
-        }
-        return grid;
-    }
-
-    public static long[][] repeat(long value, int nrow, int ncol) {
-        long[][] grid = new long[nrow][ncol];
-        for (int k = 0; k < nrow; k++) {
-            grid[k] = Array.repeat(value, ncol);
-        }
+    private static <E> E[][] createEmpty(int nrow, int ncol) {
+        @SuppressWarnings("unchecked")
+        E[][] grid = (E[][]) new Object[nrow][ncol];
         return grid;
     }
 }

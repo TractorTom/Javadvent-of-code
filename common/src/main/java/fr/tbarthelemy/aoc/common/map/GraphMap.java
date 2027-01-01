@@ -1,21 +1,23 @@
 package fr.tbarthelemy.aoc.common.map;
 
+import fr.tbarthelemy.aoc.common.array.Array;
 import fr.tbarthelemy.aoc.common.direction.Direction;
 import fr.tbarthelemy.aoc.common.matrix.Matrix;
+import fr.tbarthelemy.aoc.common.translating.Translating;
 
 import java.util.*;
 
-public class GraphMap extends Matrix {
+public class GraphMap extends Matrix<Character> {
 
     static final char obstacle = '#';
     public static final Map<Direction, Boolean> candidatesDirectionList = new EnumMap<>(Direction.class);
 
-    public GraphMap(Matrix grid) {
+    public GraphMap(Matrix<Character> grid) {
         super(grid);
     }
 
     public GraphMap(String[] grid) {
-        super(grid);
+        super(Translating.fromStringArrayToCharacterMatrix(grid));
     }
 
     public int[][] fillDistanceMatrix(int[] start) {
@@ -23,9 +25,9 @@ public class GraphMap extends Matrix {
     }
 
     int[][] fillDistanceMatrix(boolean stopAsPosition, int[] start, int[] stop) {
-        int[][] distanceMatrix = repeat(-1, this.nrow(), this.ncol());
-        boolean[][] visited = repeat(false, this.nrow(), this.ncol());
-        int[][] positionToBeVisited = repeat(-1, this.nrow(), this.ncol());
+        int[][] distanceMatrix = Array.repeat(-1, this.nrow(), this.ncol());
+        boolean[][] visited = Array.repeat(false, this.nrow(), this.ncol());
+        int[][] positionToBeVisited = Array.repeat(-1, this.nrow(), this.ncol());
 
         int[] currentPosition = start;
         List<Integer> nbMouvements = new ArrayList<>();

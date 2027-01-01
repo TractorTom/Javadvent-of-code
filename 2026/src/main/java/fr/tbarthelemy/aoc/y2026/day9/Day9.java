@@ -12,7 +12,7 @@ public class Day9 {
     }
 
     static long solvePart1(String[] mainboard) {
-        Matrix matrix = new Matrix(mainboard);
+        Matrix<Character> matrix = Matrix.fromStrings(mainboard);
         matrix.addOutline('#');
         IceCreamParlor parlor = new IceCreamParlor(matrix);
         parlor.completeSingleShape(false);
@@ -20,7 +20,7 @@ public class Day9 {
     }
 
     static long solvePart2(String[] mainboard) {
-        Matrix matrix = new Matrix(mainboard);
+        Matrix<Character> matrix = Matrix.fromStrings(mainboard);
         matrix.addOutline('#');
         IceCreamParlor parlor = new IceCreamParlor(matrix);
         parlor.completeSingleShape(true);

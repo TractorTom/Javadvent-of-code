@@ -60,7 +60,7 @@ public class Day10 {
             for (int row = 0; row < regionString.length; row++) {
                 zoneString[row] = regionString[row].substring(indexLimits[idCol - 1], indexLimits[idCol] + 1);
             }
-            zones[idZone++] = new Zone(new Matrix(zoneString));
+            zones[idZone++] = new Zone(Matrix.fromStrings(zoneString));
         }
         return new Region(zones);
     }

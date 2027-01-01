@@ -12,14 +12,14 @@ import static fr.tbarthelemy.aoc.common.direction.Direction.*;
 public class Room {
     final int size;
     final char type;
-    final Matrix recursiveMode;
+    final Matrix<Character> recursiveMode;
     final GraphMap mundaneMode;
     final int[] up;
     final int[] down;
     final int[] left;
     final int[] right;
 
-    public Room(char type, Matrix recursiveMode, Matrix mundaneMode) {
+    public Room(char type, Matrix<Character> recursiveMode, Matrix<Character> mundaneMode) {
         this.recursiveMode = recursiveMode;
         this.mundaneMode = new GraphMap(mundaneMode);
         this.size = this.recursiveMode.ncol();
@@ -33,7 +33,7 @@ public class Room {
     }
 
     public Room(char type, String[] recursiveMode, String[] mundaneMode) {
-        this(type, new Matrix(recursiveMode), new Matrix(mundaneMode));
+        this(type, Matrix.fromStrings(recursiveMode), Matrix.fromStrings(mundaneMode));
     }
 
     void display() {

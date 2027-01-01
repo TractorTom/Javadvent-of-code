@@ -20,6 +20,15 @@ public class Translating {
         return(matrix);
     }
 
+    public static Character[][] fromStringArrayToCharacterMatrix(String[] array) {
+        int nrow = array.length;
+        Character[][] matrix = new Character[nrow][];
+        for (int k = 0;k < nrow;k++) {
+            matrix[k] = fromCharArrayToCharacterArray(array[k].toCharArray());
+        }
+        return(matrix);
+    }
+
     public static char[] mergeString(String[] tableauString) {
         int totalLength = 0;
         for (String oneString: tableauString) {

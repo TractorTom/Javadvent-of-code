@@ -8,20 +8,17 @@ import java.util.*;
 import static fr.tbarthelemy.aoc.common.array.Array.contains;
 
 public class IceCreamParlor {
-    Matrix mainboard;
+    Matrix<Character> mainboard;
 
     static final char[] availableTiles = {'F', 'L', 'J', '7', '|', '-'};
     static Map<Character, Boolean> candidatesList = new HashMap<>();
 
-    IceCreamParlor(char [][] mainboard) {
-        this.mainboard = new Matrix(mainboard);
-    }
-    IceCreamParlor(Matrix mainboard) {
-        this.mainboard = new Matrix(mainboard);
+    IceCreamParlor(Matrix<Character> mainboard) {
+        this.mainboard = new Matrix<>(mainboard);
     }
 
     IceCreamParlor(IceCreamParlor parlor) {
-        this.mainboard = new Matrix(parlor.mainboard);
+        this.mainboard = new Matrix<>(parlor.mainboard);
     }
 
     int nrow() {

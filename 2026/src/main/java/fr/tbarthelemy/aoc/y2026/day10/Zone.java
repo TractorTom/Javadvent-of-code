@@ -7,7 +7,7 @@ public class Zone {
     GraphMap map;
     int[] shelter;
 
-    Zone(Matrix matrix) {
+    Zone(Matrix<Character> matrix) {
         this.map = new GraphMap(matrix);
         this.shelter = new int[] {matrix.nrow() - 2, matrix.ncol() - 2};
     }
