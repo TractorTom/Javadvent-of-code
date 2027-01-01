@@ -1,5 +1,6 @@
 package fr.tbarthelemy.aoc.common.map;
 
+import fr.tbarthelemy.aoc.common.array.Array;
 import fr.tbarthelemy.aoc.common.direction.Direction;
 import fr.tbarthelemy.aoc.common.matrix.Matrix;
 import fr.tbarthelemy.aoc.common.translating.Translating;
@@ -24,9 +25,9 @@ public class GraphMap extends Matrix<Character> {
     }
 
     int[][] fillDistanceMatrix(boolean stopAsPosition, int[] start, int[] stop) {
-        int[][] distanceMatrix = repeat(-1, this.nrow(), this.ncol());
-        boolean[][] visited = repeat(false, this.nrow(), this.ncol());
-        int[][] positionToBeVisited = repeat(-1, this.nrow(), this.ncol());
+        int[][] distanceMatrix = Array.repeat(-1, this.nrow(), this.ncol());
+        boolean[][] visited = Array.repeat(false, this.nrow(), this.ncol());
+        int[][] positionToBeVisited = Array.repeat(-1, this.nrow(), this.ncol());
 
         int[] currentPosition = start;
         List<Integer> nbMouvements = new ArrayList<>();
