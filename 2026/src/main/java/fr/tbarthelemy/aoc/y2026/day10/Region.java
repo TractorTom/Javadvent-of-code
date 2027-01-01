@@ -5,7 +5,7 @@ import fr.tbarthelemy.aoc.common.map.GraphMap;
 
 import java.util.*;
 
-import static fr.tbarthelemy.aoc.common.array.Array.repeat;
+import static fr.tbarthelemy.aoc.common.matrix.Matrix.repeat;
 
 public class Region {
     Zone[] zones;
