@@ -55,7 +55,7 @@ public class Workshop {
 
     EnumMap<Direction, Boolean>[][] initBooleanEnum() {
         EnumMap<Direction, Boolean>[][] booleanEnum = new EnumMap[this.size][this.size];
-        EnumMap oneEnumMap;
+        EnumMap<Direction, Boolean> oneEnumMap;
 
         for (int k = 0; k < this.size; k++) {
             for (int j = 0; j < this.size; j++) {
@@ -72,15 +72,15 @@ public class Workshop {
     }
     EnumMap<Direction, Long>[][] initLongEnum() {
         EnumMap<Direction, Long>[][] longEnum = new EnumMap[this.size][this.size];
-        EnumMap oneEnumMap;
+        EnumMap<Direction, Long> oneEnumMap;
 
         for (int k = 0; k < this.size; k++) {
             for (int j = 0; j < this.size; j++) {
-                oneEnumMap = new EnumMap<Direction, Boolean>(Direction.class);
-                oneEnumMap.put(UP, false);
-                oneEnumMap.put(LEFT, false);
-                oneEnumMap.put(RIGHT, false);
-                oneEnumMap.put(DOWN, false);
+                oneEnumMap = new EnumMap<Direction, Long>(Direction.class);
+                oneEnumMap.put(UP, -1L);
+                oneEnumMap.put(LEFT, -1L);
+                oneEnumMap.put(RIGHT, -1L);
+                oneEnumMap.put(DOWN, -1L);
                 longEnum[k][j] = oneEnumMap;
             }
         }
@@ -102,7 +102,11 @@ public class Workshop {
         return nextDirection;
     }
 
-    long computeDistance(int rec, Room room, Direction dir1, Direction dir2){
+    boolean isFinished(List<int[]> openPositions, int[] currentPosition, int[] stopPosition, Direction currentDirection, Direction stopDirection) {
+        return !openPositions.isEmpty() && !(Arrays.equals(currentPosition, stopPosition) && currentDirection == stopDirection);
+    }
+
+    long computeDistance(int rec, Room room, Direction startDirection, Direction stopDirection){
         EnumMap<Direction, Boolean>[][] hasBeenVisited = initBooleanEnum();
         EnumMap<Direction, Long>[][] distanceMatrix = initLongEnum();
         EnumMap<Direction, Boolean>[][] isInOpenList = initBooleanEnum();
@@ -114,8 +118,8 @@ public class Workshop {
         List<int[]> openPositions = new ArrayList<>();
         List<Direction> openDirections = new ArrayList<>();
 
-        openPositions.add(room.getPosition(dir1));
-        openDirections.add(dir1);
+        openPositions.add(room.getPosition(startDirection));
+        openDirections.add(startDirection);
 
         int idPosition = 0;
 
@@ -124,19 +128,18 @@ public class Workshop {
         isInOpenList[currentPosition[0]][currentPosition[1]].put(currentDirection, true);
         distanceMatrix[currentPosition[0]][currentPosition[1]].put(currentDirection, 0L);
 
-        int[] stopPosition = room.getPosition(dir2);
-        Direction stopDirection = dir2;
+        int[] stopPosition = room.getPosition(stopDirection);
 
         int[] nextPosition;
         long addedDistance;
         long nextDistance;
 
-        while (!openPositions.isEmpty() && !(Arrays.equals(currentPosition, stopPosition) && currentDirection == stopDirection)) {
+        while (!isFinished(openPositions, currentPosition, stopPosition, currentDirection, stopDirection)) {
             idPosition = getMinIndex(openPositions, openDirections, distanceMatrix);
 
             currentPosition = openPositions.get(idPosition);
             currentDirection = openDirections.get(idPosition);
-            currentDistance = distanceMatrix[currentPosition[0]][currentPosition[1]].get(currentDirection)
+            currentDistance = distanceMatrix[currentPosition[0]][currentPosition[1]].get(currentDirection);
             hasBeenVisited[currentPosition[0]][currentPosition[1]].put(currentDirection, true);
 
             for (Direction nextDirection : Direction.values()) {
@@ -179,9 +182,8 @@ public class Workshop {
                     || Boolean.TRUE.equals(hasBeenVisited[currentPosition[0]][currentPosition[1]].get(nextDirection))) {
                 return false;
             }
-        } else if (nextPosition[0] < 0 || nextPosition[0] >= this.size || nextPosition[1] < 0 || nextPosition[1] >= this.size) {
-            return false;
-        } else if (Boolean.TRUE.equals(hasBeenVisited[nextPosition[0]][nextPosition[1]].get(nextDirection))) {
+        } else if (nextPosition[0] < 0 || nextPosition[0] >= this.size || nextPosition[1] < 0 || nextPosition[1] >= this.size
+                || Boolean.TRUE.equals(hasBeenVisited[nextPosition[0]][nextPosition[1]].get(nextDirection))) {
             return false;
         }
         return true;

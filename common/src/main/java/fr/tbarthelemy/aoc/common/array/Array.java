@@ -32,8 +32,8 @@ public class Array {
     }
 
     public static boolean contains(char[] array, char value) {
-        for (int k = 0;k < array.length; k++) {
-            if (array[k] == value) {
+        for (char c : array) {
+            if (c == value) {
                 return true;
             }
         }
@@ -41,8 +41,8 @@ public class Array {
     }
 
     public static boolean contains(int[] array, int value) {
-        for (int k = 0;k < array.length; k++) {
-            if (array[k] == value) {
+        for (int i : array) {
+            if (i == value) {
                 return true;
             }
         }
@@ -51,8 +51,8 @@ public class Array {
 
     public static int count(String[] array, String value) {
         int nbOccurrences = 0;
-        for (int k = 0;k < array.length; k++) {
-            if (array[k].equals(value)) {
+        for (String s : array) {
+            if (s.equals(value)) {
                 nbOccurrences++;
             }
         }
@@ -61,8 +61,8 @@ public class Array {
 
     public static int count(char[] array, char value) {
         int nbOccurrences = 0;
-        for (int k = 0;k < array.length; k++) {
-            if (array[k] == value) {
+        for (char c : array) {
+            if (c == value) {
                 nbOccurrences++;
             }
         }
@@ -71,8 +71,8 @@ public class Array {
 
     public static int count(boolean[] array, boolean value) {
         int nbOccurrences = 0;
-        for (int k = 0;k < array.length; k++) {
-            if (array[k] == value) {
+        for (boolean b : array) {
+            if (b == value) {
                 nbOccurrences++;
             }
         }
