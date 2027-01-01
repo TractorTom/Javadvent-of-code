@@ -25,44 +25,8 @@ public class Array {
         return booleanArray;
     }
 
-    public static int[][] repeat(int value, int nrow, int ncol) {
-        int[][] grid = new int[nrow][ncol];
-        for (int k = 0; k < nrow; k++) {
-            grid[k] = repeat(value, ncol);
-        }
-        return grid;
-    }
-
-    public static long[][] repeat(long value, int nrow, int ncol) {
-        long[][] grid = new long[nrow][ncol];
-        for (int k = 0; k < nrow; k++) {
-            grid[k] = repeat(value, ncol);
-        }
-        return grid;
-    }
-
-    public static boolean[][] repeat(boolean value, int nrow, int ncol) {
-        boolean[][] grid = new boolean[nrow][ncol];
-        for (int k = 0; k < nrow; k++) {
-            grid[k] = repeat(value, ncol);
-        }
-        return grid;
-    }
-
     public static void display(boolean[][] grid) {
         for (boolean[] line : grid) {
-            System.out.println(Arrays.toString(line));
-        }
-    }
-
-    public static void display(int[][] grid) {
-        for (int[] line : grid) {
-            System.out.println(Arrays.toString(line));
-        }
-    }
-
-    public static void display(long[][] grid) {
-        for (long[] line : grid) {
             System.out.println(Arrays.toString(line));
         }
     }
