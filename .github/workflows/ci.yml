@@ -56,7 +56,7 @@ jobs:
 
       - name: Run SpotBugs
         run: |
-          mvn -B -ntp \
+          mvn -B -ntp compile \
             com.github.spotbugs:spotbugs-maven-plugin:4.10.5.0:spotbugs \
             com.github.spotbugs:spotbugs-maven-plugin:4.10.5.0:check
 
